@@ -1,0 +1,240 @@
+<!--
+  Bloque de presentación:
+  interfaz HTML5 del sistema, login, navegación por roles y formularios modulares.
+-->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlantic City - Gestión VIP</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="auth-shell">
+      <aside class="auth-brand">
+        <div class="brand-mark mb-4">AC</div>
+        <p class="text-gold text-uppercase fw-bold mb-2">Atlantic City - Gestión VIP</p>
+        <div class="database-badge"><span></span> AtlanticCityDB · Centralizado</div>
+        <h1>Excelencia en hospitalidad y lealtad VIP</h1>
+        <ul class="benefit-list">
+          <li><span>✓</span><div><strong>Control de acceso por roles</strong><small>Permisos seguros para cada equipo</small></div></li>
+          <li><span>✓</span><div><strong>Información unificada en tiempo real</strong><small>Clientes, visitas y beneficios centralizados</small></div></li>
+          <li><span>✓</span><div><strong>Analítica ejecutiva</strong><small>Indicadores claros para decidir mejor</small></div></li>
+        </ul>
+      </aside>
+      <section class="auth-form-side">
+        <div id="loginView">
+          <p class="eyebrow">Bienvenido</p>
+          <h2>Iniciar sesión</h2>
+          <form id="loginForm" class="mt-4">
+            <label class="form-label" for="loginCorreo">Correo electrónico</label>
+            <input id="loginCorreo" class="form-control mb-3" type="email" autocomplete="username" required>
+            <label class="form-label" for="loginPassword">Contraseña</label>
+            <input id="loginPassword" class="form-control mb-3" type="password" autocomplete="current-password" required>
+            <button class="btn btn-gold w-100" type="submit">Ingresar al sistema</button>
+          </form>
+          <div id="loginError" class="alert alert-danger mt-3 d-none"></div>
+          <button id="showRegister" type="button" class="register-link">¿No tienes cuenta? <strong>Registrarse</strong></button>
+        </div>
+        <div id="registerView" class="d-none">
+          <p class="eyebrow">Nueva membresía digital</p>
+          <h2>Crear cuenta</h2>
+          <form id="registerForm" class="mt-4">
+            <label class="form-label" for="registerNombre">Nombre completo</label>
+            <input id="registerNombre" class="form-control mb-3" minlength="3" required>
+            <label class="form-label" for="registerCorreo">Correo electrónico</label>
+            <input id="registerCorreo" class="form-control mb-3" type="email" required>
+            <label class="form-label" for="registerNacimiento">Fecha de nacimiento</label>
+            <input id="registerNacimiento" class="form-control mb-3" type="date" required>
+            <label class="form-label" for="registerPassword">Contraseña</label>
+            <input id="registerPassword" class="form-control mb-3" type="password" minlength="6" required>
+            <label class="form-label" for="registerConfirmar">Confirmar contraseña</label>
+            <input id="registerConfirmar" class="form-control mb-3" type="password" minlength="6" required>
+            <div class="base-role-note">Tu cuenta se registrará con el rol base <strong>Usuario</strong></div>
+            <button class="btn btn-gold w-100 mt-3" type="submit">Crear cuenta</button>
+          </form>
+          <div id="registerError" class="alert alert-danger mt-3 d-none"></div>
+          <button id="showLogin" type="button" class="register-link">Volver a iniciar sesión</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main id="appShell" class="app-shell d-none">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark brand-mark-sm">AC</div>
+        <div><div class="brand-name">ATLANTIC CITY</div><div class="brand-subtitle">GESTIÓN VIP</div></div>
+      </div>
+      <div class="database-badge sidebar-db"><span></span> AtlanticCityDB Activa</div>
+      <nav id="moduleTabs" class="sidebar-nav"></nav>
+      <div class="sidebar-user">
+        <div id="sidebarAvatar" class="sidebar-avatar">AC</div>
+        <div class="sidebar-user-info"><strong id="userName"></strong><small id="userRole"></small></div>
+        <button id="logoutBtn" class="logout-btn" title="Cerrar sesión">↗</button>
+      </div>
+    </aside>
+    <div class="main-content">
+
+      <section id="tab-clientes" class="tab-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Directorios VIP</p><h2>Clientes</h2></div>
+          <div class="client-toolbar">
+            <select id="clienteFiltro" class="form-select" aria-label="Filtrar socios"><option value="">Todos los socios</option><option value="membresia">Con membresía</option><option value="visitas">Con visitas</option><option value="promociones">Con promociones</option></select>
+            <div class="search-wrap"><input id="clienteBuscar" class="form-control" placeholder="Buscar DNI, nombre o correo"></div>
+          </div>
+        </div>
+        <div class="module-insight-row mb-4" id="clienteResumen"></div>
+        <div class="decision-note mb-3"><strong>Ficha única del socio</strong><span>DNI, contacto, membresía vigente, historial de visitas y promociones quedan vinculados en una sola vista.</span></div>
+        <div class="row g-4">
+          <div class="col-xl-4">
+            <div class="card-dark p-3 p-lg-4">
+              <h3 id="clienteFormTitulo" class="h5 mb-3">Editar socio registrado</h3>
+              <form id="clienteForm">
+                <input type="hidden" id="clienteId">
+                <label class="form-label" for="clienteNombres">Nombres *</label>
+                <input id="clienteNombres" class="form-control mb-3" required>
+                <label class="form-label" for="clienteApellidos">Apellidos *</label>
+                <input id="clienteApellidos" class="form-control mb-3" required>
+                <label class="form-label" for="clienteNacimiento">Fecha de nacimiento</label>
+                <input id="clienteNacimiento" class="form-control mb-3" type="date" max="">
+                <label class="form-label" for="clienteCorreo">Correo</label>
+                <input id="clienteCorreo" class="form-control mb-3" type="email">
+                <button class="btn btn-gold w-100" type="submit">Guardar cambios del socio</button>
+                <button id="clienteCancelar" class="btn btn-outline-secondary w-100 mt-2 d-none" type="button">Cancelar edición</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-xl-8">
+            <div id="clienteFicha" class="client-profile-card d-none"></div>
+            <div class="table-card"><div class="table-responsive"><table class="table table-dark table-hover align-middle"><thead><tr><th>Fecha de nacimiento</th><th>Cliente</th><th>Contacto</th><th>Relación VIP</th><th>Acciones</th></tr></thead><tbody id="clientesBody"></tbody></table></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-visitas" class="tab-panel d-none">
+        <div class="panel-heading"><div><p class="eyebrow">Control de ingresos</p><h2>Visitas</h2></div><div class="search-wrap"><input id="visitaBuscar" class="form-control" placeholder="Buscar cliente u observación"></div></div>
+        <div class="module-insight-row mb-4" id="visitaResumen"></div>
+        <div class="row g-4">
+          <div class="col-xl-4"><div class="card-dark p-3 p-lg-4"><h3 id="visitaFormTitulo" class="h5 mb-3">Registrar visita</h3><form id="visitaForm"><input type="hidden" id="visitaId"><label class="form-label" for="visitaCliente">Cliente *</label><select id="visitaCliente" class="form-select mb-3" required></select><label class="form-label" for="visitaObservacion">Observación *</label><textarea id="visitaObservacion" class="form-control mb-3" rows="4" required></textarea><button class="btn btn-gold w-100" type="submit">Guardar visita</button><button id="visitaCancelar" class="btn btn-outline-secondary w-100 mt-2 d-none" type="button">Cancelar edición</button></form></div></div>
+          <div class="col-xl-8"><div class="table-card"><div class="table-responsive"><table class="table table-dark table-hover align-middle"><thead><tr><th>Fecha y hora</th><th>Cliente</th><th>Observación</th><th>Acciones</th></tr></thead><tbody id="visitasBody"></tbody></table></div></div></div>
+        </div>
+      </section>
+
+      <section id="tab-membresias" class="tab-panel d-none">
+        <div class="panel-heading"><div><p class="eyebrow">Beneficios exclusivos</p><h2>Membresías</h2></div><div class="search-wrap"><select id="membresiaFiltro" class="form-select"><option value="">Todos los estados</option><option value="Activa">Activas</option><option value="Vencida">Vencidas</option></select></div></div>
+        <div class="module-insight-row mb-4" id="membresiaResumen"></div>
+        <div class="row g-4">
+          <div class="col-xl-4"><div class="card-dark p-3 p-lg-4"><h3 id="membresiaFormTitulo" class="h5 mb-3">Nueva membresía</h3><form id="membresiaForm"><input type="hidden" id="membresiaId"><label class="form-label" for="membresiaCliente">Cliente *</label><select id="membresiaCliente" class="form-select mb-3" required></select><label class="form-label" for="membresiaTipo">Tipo *</label><select id="membresiaTipo" class="form-select mb-3" required><option value="Clásico">Clásico</option><option value="Oro">Oro</option><option value="VIP">VIP</option><option value="Platino">Platino</option></select><label class="form-label" for="membresiaInicio">Fecha inicio *</label><input id="membresiaInicio" type="date" class="form-control mb-3" required><label class="form-label" for="membresiaFin">Fecha fin *</label><input id="membresiaFin" type="date" class="form-control mb-3" required><button class="btn btn-gold w-100" type="submit">Guardar membresía</button><button id="membresiaCancelar" class="btn btn-outline-secondary w-100 mt-2 d-none" type="button">Cancelar edición</button></form></div></div>
+          <div class="col-xl-8"><div class="table-card"><div class="table-responsive"><table class="table table-dark table-hover align-middle"><thead><tr><th>Cliente</th><th>Tipo</th><th>Vigencia</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="membresiasBody"></tbody></table></div></div></div>
+        </div>
+      </section>
+
+      <section id="tab-promociones" class="tab-panel d-none">
+        <div class="panel-heading"><div><p class="eyebrow">Experiencias y beneficios</p><h2>Promociones</h2></div></div>
+        <div class="decision-note mb-3"><strong>Lectura de negocio</strong><span>Las promociones asignadas ayudan a medir preferencia, frecuencia y retorno VIP. Evite eliminar campañas con asignaciones vigentes.</span></div>
+        <div class="row g-4">
+          <div id="promocionEditor" class="col-xl-4 role-promotion-manager"><div class="card-dark p-3 p-lg-4"><h3 id="promocionFormTitulo" class="h5 mb-3">Nueva promoción</h3><form id="promocionForm"><input type="hidden" id="promocionId"><label class="form-label" for="promocionNombre">Nombre *</label><input id="promocionNombre" class="form-control mb-3" required><label class="form-label" for="promocionDescripcion">Descripción</label><textarea id="promocionDescripcion" class="form-control mb-3" rows="3"></textarea><label class="form-label" for="promocionDescuento">Descuento (%)</label><input id="promocionDescuento" type="number" min="0" max="100" class="form-control mb-3"><div class="row g-2 mb-3"><div class="col-6"><label class="form-label" for="promocionInicio">Inicio</label><input id="promocionInicio" type="date" class="form-control"></div><div class="col-6"><label class="form-label" for="promocionFin">Fin</label><input id="promocionFin" type="date" class="form-control"></div></div><div class="form-check mb-3"><input id="promocionActiva" type="checkbox" class="form-check-input" checked><label class="form-check-label" for="promocionActiva">Promoción activa</label></div><button class="btn btn-gold w-100" type="submit">Guardar promoción</button><button id="promocionCancelar" class="btn btn-outline-secondary w-100 mt-2 d-none" type="button">Cancelar edición</button></form></div></div>
+          <div id="promocionesTableColumn" class="col-xl-8"><div class="table-card mb-4"><div class="table-responsive"><table class="table table-dark table-hover align-middle"><thead><tr><th>Promoción</th><th>Descuento</th><th>Vigencia</th><th>Estado</th><th class="promotion-actions">Acciones</th></tr></thead><tbody id="promocionesBody"></tbody></table></div></div></div>
+        </div>
+        <div class="card-dark p-3 p-lg-4 mt-2">
+          <h3 class="h5 mb-3">Asignar promoción a cliente</h3>
+          <form id="asignacionForm" class="row g-3 align-items-end"><div class="col-md-5"><label class="form-label" for="asignacionCliente">Cliente</label><select id="asignacionCliente" class="form-select" required></select></div><div class="col-md-5"><label class="form-label" for="asignacionPromocion">Promoción</label><select id="asignacionPromocion" class="form-select" required></select></div><div class="col-md-2"><button class="btn btn-gold w-100" type="submit">Asignar</button></div></form>
+          <div class="table-responsive mt-3"><table class="table table-dark table-hover align-middle mb-0"><thead><tr><th>Cliente</th><th>Promoción</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody id="asignacionesBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-reportes" class="tab-panel d-none">
+        <div class="panel-heading"><div><p class="eyebrow">Indicadores del casino</p><h2>Reportes</h2></div></div>
+        <div class="decision-note mb-3"><strong>Apoyo a decisiones</strong><span>Compare actividad de clientes, vigencia de membresías y alcance de promociones para priorizar acciones comerciales.</span></div>
+        <div class="ishikawa-grid mb-4">
+          <div><strong>Datos dispersos</strong><span>Unificación de socios y registros.</span></div>
+          <div><strong>Promociones aisladas</strong><span>Gestión centralizada y asignaciones.</span></div>
+          <div><strong>Historial fragmentado</strong><span>Clientes, visitas y membresías vinculados.</span></div>
+          <div><strong>Permisos ambiguos</strong><span>Accesos integrados por rol.</span></div>
+          <div><strong>Reportes tardíos</strong><span>Indicadores para decidir en tiempo real.</span></div>
+        </div>
+        <div class="row g-3 mb-4" id="reportCards"></div>
+        <div class="row g-4"><div class="col-lg-6"><div class="card-dark p-4"><h3 class="h5 mb-4">Clientes más activos</h3><div id="rankingVisitas"></div></div></div><div class="col-lg-6"><div class="card-dark p-4"><h3 class="h5 mb-4">Promociones más asignadas</h3><div id="rankingPromociones"></div></div></div></div>
+      </section>
+
+      <section id="tab-usuarios" class="tab-panel d-none">
+        <div class="panel-heading"><div><p class="eyebrow">Administración de accesos</p><h2>Usuarios</h2></div></div>
+        <div class="row g-4"><div class="col-xl-4"><div class="card-dark p-3 p-lg-4"><h3 id="usuarioFormTitulo" class="h5 mb-3">Nuevo usuario</h3><form id="usuarioForm"><input type="hidden" id="usuarioId"><label class="form-label" for="usuarioNombres">Nombres *</label><input id="usuarioNombres" class="form-control mb-3" required><label class="form-label" for="usuarioApellidos">Apellidos *</label><input id="usuarioApellidos" class="form-control mb-3" required><label class="form-label" for="usuarioCorreo">Correo *</label><input id="usuarioCorreo" type="email" class="form-control mb-3" required><label class="form-label" for="usuarioPassword">Contraseña *</label><input id="usuarioPassword" type="password" minlength="6" class="form-control mb-3"><label class="form-label" for="usuarioRol">Rol *</label><select id="usuarioRol" class="form-select mb-3" required><option>Administrador</option><option>Gerente</option><option>Atención al Cliente</option></select><div class="form-check mb-3"><input id="usuarioActivo" type="checkbox" class="form-check-input" checked><label class="form-check-label" for="usuarioActivo">Usuario activo</label></div><button class="btn btn-gold w-100" type="submit">Guardar usuario</button><button id="usuarioCancelar" class="btn btn-outline-secondary w-100 mt-2 d-none" type="button">Cancelar edición</button></form></div></div><div class="col-xl-8"><div class="table-card"><div class="table-responsive"><table class="table table-dark table-hover align-middle"><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="usuariosBody"></tbody></table></div></div></div></div>
+      </section>
+
+      <section id="tab-perfil" class="tab-panel d-none portal-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Portal personal</p><h2>Mi Perfil</h2></div></div>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="profile-card card-dark p-4">
+              <div class="profile-avatar-wrap">
+                <div id="profileAvatar" class="profile-avatar rank-bronce">UR</div>
+                <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+                <button id="profilePhotoButton" type="button" class="photo-change-btn">Cambiar foto</button>
+                <button id="profilePhotoRemove" type="button" class="photo-remove-btn">Usar iniciales</button>
+              </div>
+              <div class="profile-data"><h3 id="profileName"></h3><div class="profile-badges"><span id="profileRole" class="badge-status badge-gold">Usuario</span><span id="profileRank" class="badge-status badge-active">Bronce</span></div></div>
+              <div class="balance-card"><small>SALDO DISPONIBLE</small><strong id="profileSaldo">S/ 500.00</strong><div class="profile-actions"><button id="profileRecargar" class="btn btn-gold btn-sm">Recargar</button><button id="profileRetirar" class="btn btn-outline-gold btn-sm">Retirar</button></div></div>
+            </div>
+            <div id="profileMembership" class="card-dark p-4 mt-4"></div>
+            <div class="card-dark p-4 mt-4"><div class="d-flex justify-content-between"><strong>Progreso al siguiente rango</strong><small id="profileProgressText"></small></div><div class="progress-track mt-3"><div id="profileProgress" class="progress-fill"></div></div></div>
+          </div>
+          <div class="col-lg-4"><div class="card-dark p-4"><p class="eyebrow">Actividad reciente</p><h3 class="h5">Últimos movimientos</h3><div id="latestMovements" class="recent-list"></div></div></div>
+        </div>
+      </section>
+
+      <section id="tab-juegos" class="tab-panel d-none portal-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Entretenimiento VIP</p><h2>Apuestas y Juegos</h2></div></div>
+        <div class="casino-toolbar mb-4">
+          <div><label class="form-label" for="gameBet">Monto a apostar</label><input id="gameBet" type="number" min="1" step="1" value="50" class="form-control game-bet-input"></div>
+          <div class="quick-bets" aria-label="Montos rápidos">
+            <button type="button" class="quick-bet" data-bet="10">S/ 10</button>
+            <button type="button" class="quick-bet active" data-bet="50">S/ 50</button>
+            <button type="button" class="quick-bet" data-bet="100">S/ 100</button>
+            <button type="button" class="quick-bet" data-bet="200">S/ 200</button>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4"><article class="game-card roulette-card" data-game="Ruleta VIP"><span class="game-status">Mesa disponible</span><span class="multiplier-badge">x2.5</span><div class="game-icon roulette-icon">◎</div><h3>Ruleta VIP</h3><p>Rojo, negro o la casilla dorada.</p><div class="game-result d-none"></div><button class="btn btn-gold w-100 game-play">Jugar ahora</button></article></div>
+          <div class="col-md-4"><article class="game-card blackjack-card" data-game="Blackjack Express"><span class="game-status">Mesa disponible</span><span class="multiplier-badge">x2</span><div class="game-icon blackjack-icon">♠</div><h3>Blackjack Express</h3><p>Lleva tu mano a 21 primero.</p><div class="game-result d-none"></div><button class="btn btn-gold w-100 game-play">Jugar ahora</button></article></div>
+          <div class="col-md-4"><article class="game-card slots-card" data-game="Tragamonedas Dorada"><span class="game-status">Mesa disponible</span><span class="multiplier-badge">x5</span><div class="game-icon slots-icon">7</div><h3>Tragamonedas Dorada</h3><p>Alínea los símbolos de la suerte.</p><div class="game-result d-none"></div><button class="btn btn-gold w-100 game-play">Jugar ahora</button></article></div>
+        </div>
+      </section>
+
+      <section id="tab-transferencias" class="tab-panel d-none portal-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Operaciones</p><h2>Transferencias y Pagos</h2></div></div>
+        <div class="row g-4"><div class="col-lg-5"><div class="card-dark p-4"><h3 class="h5 mb-3">Mover fondos</h3><form id="portalMovementForm"><label class="form-label" for="movementType">Operación</label><select id="movementType" class="form-select mb-3"><option value="Recarga">Recargar saldo</option><option value="Retiro">Retirar fondos</option></select><label class="form-label" for="movementAmount">Monto (S/)</label><input id="movementAmount" type="number" min="1" step="0.01" class="form-control mb-3" required><label class="form-label" for="movementDetail">Detalle</label><input id="movementDetail" class="form-control mb-3" placeholder="Ej. Recarga con tarjeta"><button class="btn btn-gold w-100" type="submit">Confirmar operación</button></form></div></div><div class="col-lg-7"><div class="balance-card balance-card-wide"><small>SALDO ACTUAL</small><strong id="movementSaldo">S/ 500.00</strong></div></div></div>
+      </section>
+
+      <section id="tab-historial" class="tab-panel d-none portal-panel">
+        <div class="panel-heading"><div><p class="eyebrow">Registro completo</p><h2>Historial</h2></div><div class="search-wrap"><select id="historyFilter" class="form-select"><option value="">Todos los movimientos</option><option value="Recarga">Recargas</option><option value="Retiro">Retiros</option><option value="Apuesta">Apuestas</option></select></div></div>
+        <div class="table-card"><div class="table-responsive"><table class="table table-dark table-hover align-middle"><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Monto</th><th>Estado</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="gameModal" class="game-modal d-none" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="game-modal-backdrop"></div>
+    <section class="game-modal-panel">
+      <button id="gameModalClose" type="button" class="game-modal-close" aria-label="Cerrar">×</button>
+      <div class="game-modal-heading">
+        <p class="eyebrow">Mesa VIP privada</p>
+        <h2 id="gameModalTitle">Juego</h2>
+      </div>
+      <div id="gameStage" class="game-stage"></div>
+      <div id="gameModalResult" class="game-modal-result d-none"></div>
+      <div class="game-modal-actions">
+        <button id="gamePlayAgain" type="button" class="btn btn-gold">Jugar de nuevo</button>
+        <button id="gameChangeTable" type="button" class="btn btn-outline-gold">Cambiar de juego</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast-message d-none"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>

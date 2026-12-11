@@ -1,0 +1,14 @@
+{
+  "name": "atlantic-city-gestion-vip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema piloto integrado de gestion de clientes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
